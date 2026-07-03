@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — full mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0D0D;
+    --surface:#121615;
+    --surface2:#171C1B;
+    --ivory:#ECE8DC;
+    --muted:#8C9490;
+    --accent:#4FD8AE;
+    --accent-deep:#173B32;
+    --border:rgba(236,232,220,0.10);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ivory);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .noise{
+    position:fixed; inset:0; pointer-events:none; opacity:0.03; z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .glow{
+    position:fixed; width:600px; height:600px; border-radius:50%;
+    background:radial-gradient(circle, rgba(79,216,174,0.10) 0%, transparent 70%);
+    top:-200px; right:-150px; pointer-events:none; z-index:0;
+  }
+  section{position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:100px 48px;}
+  .eyebrow-label{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent);
+    letter-spacing:0.1em; text-transform:uppercase; margin-bottom:14px; display:block;
+  }
+  h2{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:34px; letter-spacing:-0.01em; margin-bottom:12px;}
+  .section-sub{color:var(--muted); font-size:15px; max-width:520px; margin-bottom:48px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:28px 48px; position:relative; z-index:3;
+    border-bottom:1px solid var(--border);
+  }
+  .logo{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.02em;}
+  .navlinks{display:flex; gap:32px; list-style:none;}
+  .navlinks a{color:var(--muted); text-decoration:none; font-size:14px; transition:color 0.2s;}
+  .navlinks a:hover{color:var(--ivory);}
+  .navlinks a.active{color:var(--ivory);}
+  .navright{display:flex; align-items:center; gap:20px;}
+  .search{color:var(--muted); font-size:13px; font-family:'IBM Plex Mono', monospace;}
+  .btn-work{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--bg);
+    background:var(--accent); padding:9px 18px; border-radius:100px;
+    border:none; cursor:pointer; display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{padding:120px 48px 60px; max-width:920px; text-align:center;}
+  .frame-corner{position:absolute; width:28px; height:28px; opacity:0.5;}
+  .frame-corner svg{width:100%; height:100%;}
+  .tl{top:20px; left:20px;} .tr{top:20px; right:20px; transform:rotate(90deg);}
+  .bl{bottom:150px; left:20px; transform:rotate(-90deg);} .br{bottom:150px; right:20px; transform:rotate(180deg);}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent);
+    letter-spacing:0.08em; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--accent-deep); background:rgba(79,216,174,0.06);
+    padding:6px 14px; border-radius:100px; margin-bottom:32px;
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+  h1{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:60px; line-height:1.08; letter-spacing:-0.02em;}
+  h1 .accent{color:var(--accent);}
+  .sub{color:var(--muted); font-size:17px; line-height:1.6; max-width:600px; margin:28px auto 40px;}
+  .sub b{color:var(--ivory); font-weight:500;}
+  .ctas{display:flex; gap:14px; justify-content:center; margin-bottom:64px;}
+  .cta-primary{
+    font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:15px;
+    background:var(--ivory); color:var(--bg); padding:14px 26px; border-radius:10px;
+    border:none; cursor:pointer;
+  }
+  .cta-secondary{
+    font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:15px;
+    background:transparent; color:var(--ivory); padding:14px 26px; border-radius:10px;
+    border:1px solid var(--border); cursor:pointer;
+  }
+  .cta-ghost{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--muted);
+    background:none; border:none; display:flex; align-items:center; gap:6px; cursor:pointer;
+  }
+  .guide{display:flex; align-items:center; border:1px solid var(--border); border-radius:12px; overflow-x:auto; background:var(--surface);}
+  .guide-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted);
+    padding:14px 20px; white-space:nowrap; border-right:1px solid var(--border);
+    display:flex; align-items:center; gap:8px;
+  }
+  .guide-tag:last-child{border-right:none;}
+  .guide-tag .chan{color:var(--accent); font-weight:500;}
+  .guide::-webkit-scrollbar{height:0;}
+  .scroll-hint{text-align:center; margin-top:48px; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:0.15em;}
+
+  /* ---------- THREE LANES ---------- */
+  .lanes{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:12px; overflow:hidden;}
+  .lane{background:var(--surface); padding:32px 28px;}
+  .lane .num{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent); margin-bottom:18px; display:block;}
+  .lane h3{font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:19px; margin-bottom:10px;}
+  .lane p{color:var(--muted); font-size:14px; line-height:1.6;}
+
+  /* ---------- FEATURED PROJECT (REMI) ---------- */
+  .featured{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--border);
+    border-radius:16px; overflow:hidden; background:var(--surface); margin-bottom:56px;
+  }
+  .featured-visual{
+    background:linear-gradient(155deg, #14332B 0%, #0A0D0D 70%);
+    padding:48px; display:flex; align-items:center; justify-content:center; min-height:340px; position:relative;
+  }
+  .phone-mock{
+    width:180px; height:290px; background:var(--bg); border:1px solid var(--border);
+    border-radius:22px; padding:14px; display:flex; flex-direction:column; gap:8px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.5);
+  }
+  .phone-mock .bubble{background:var(--accent-deep); color:var(--accent); font-family:'IBM Plex Mono',monospace; font-size:9px; padding:8px 10px; border-radius:8px 8px 8px 2px; align-self:flex-start; max-width:80%;}
+  .phone-mock .bubble.right{background:var(--surface2); color:var(--ivory); align-self:flex-end; border-radius:8px 8px 2px 8px;}
+  .receipt-card{margin-top:auto; background:var(--ivory); border-radius:8px; padding:10px; color:var(--bg);}
+  .receipt-card .rline{height:5px; background:rgba(10,13,13,0.15); border-radius:2px; margin-bottom:5px;}
+  .receipt-card .rline.short{width:50%;}
+  .receipt-card .rtotal{font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; color:var(--accent-deep); margin-top:6px;}
+  .featured-content{padding:48px; display:flex; flex-direction:column; justify-content:center;}
+  .badge-row{display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;}
+  .badge{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent); border:1px solid var(--accent-deep); background:rgba(79,216,174,0.06); padding:4px 10px; border-radius:100px;}
+  .badge.muted{color:var(--muted); border-color:var(--border); background:transparent;}
+  .featured-content h3{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:28px; margin-bottom:12px;}
+  .featured-content p{color:var(--muted); font-size:15px; line-height:1.65; margin-bottom:24px;}
+  .link-row{display:flex; gap:20px; flex-wrap:wrap;}
+  .link-row a{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ivory); text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:2px;}
+
+  /* ---------- PROJECT GRID ---------- */
+  .project-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .pcard{background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:border-color 0.2s;}
+  .pcard:hover{border-color:var(--accent-deep);}
+  .pcard-visual{height:160px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+  .pcard-body{padding:22px;}
+  .pcard-body .badge{margin-bottom:12px;}
+  .pcard-body h4{font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:18px; margin-bottom:8px;}
+  .pcard-body p{color:var(--muted); font-size:13.5px; line-height:1.55; margin-bottom:14px;}
+  .tag-row{display:flex; gap:6px; flex-wrap:wrap;}
+  .mini-tag{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); border:1px solid var(--border); padding:3px 8px; border-radius:100px;}
+
+  /* mini visual mockups per app, css only */
+  .mock-chat{width:70%; height:75%; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:5px;}
+  .mock-chat .b{height:9px; background:var(--surface2); border-radius:5px; width:60%;}
+  .mock-chat .b.me{align-self:flex-end; background:var(--accent-deep); width:45%;}
+
+  .mock-tasks{width:70%; height:75%; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:10px; display:flex; flex-direction:column; gap:7px;}
+  .mock-tasks .row{display:flex; align-items:center; gap:6px;}
+  .mock-tasks .check{width:10px; height:10px; border-radius:3px; border:1px solid var(--accent);}
+  .mock-tasks .check.done{background:var(--accent);}
+  .mock-tasks .line{height:6px; background:var(--surface2); border-radius:3px; flex:1;}
+
+  .mock-stream{width:75%; height:75%; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:8px; display:grid; grid-template-columns:1fr 1fr; gap:5px;}
+  .mock-stream .tile{background:var(--surface2); border-radius:5px; position:relative;}
+  .mock-stream .tile.live::after{content:''; position:absolute; top:4px; left:4px; width:5px; height:5px; border-radius:50%; background:var(--accent);}
+
+  .mock-quote{width:75%; text-align:center; padding:14px;}
+  .mock-quote .qmark{font-family:'Space Grotesk',sans-serif; font-size:32px; color:var(--accent-deep); line-height:0.5;}
+  .mock-quote .qline{height:6px; background:var(--surface2); border-radius:3px; margin:8px auto;}
+  .mock-quote .qline.w1{width:90%;} .mock-quote .qline.w2{width:70%;} .mock-quote .qline.w3{width:40%;}
+
+  .mock-property{width:78%; height:75%; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:9px; display:flex; flex-direction:column; gap:6px;}
+  .mock-property .top{display:flex; justify-content:space-between; align-items:center;}
+  .mock-property .status{font-family:'IBM Plex Mono',monospace; font-size:8px; color:var(--accent); border:1px solid var(--accent-deep); padding:2px 6px; border-radius:100px;}
+  .mock-property .bldg{flex:1; background:var(--surface2); border-radius:5px;}
+
+  /* Gooey FAB live demo */
+  .gooey-wrap{position:relative; width:100%; height:100%; display:flex; align-items:center; justify-content:center;}
+  .gooey-fab{width:56px; height:56px; background:var(--accent); border-radius:50%; position:relative; animation:blobmorph 4s ease-in-out infinite; box-shadow:0 0 30px rgba(79,216,174,0.35);}
+  @keyframes blobmorph{
+    0%,100%{border-radius:50% 50% 50% 50%;}
+    25%{border-radius:60% 40% 55% 45%;}
+    50%{border-radius:45% 55% 40% 60%;}
+    75%{border-radius:55% 45% 60% 40%;}
+  }
+  .gooey-dot{position:absolute; width:16px; height:16px; background:var(--accent); border-radius:50%; animation:orbit 4s ease-in-out infinite;}
+  @keyframes orbit{
+    0%,100%{transform:translate(0,0); opacity:0;}
+    30%{transform:translate(-38px,-14px); opacity:1;}
+    60%{transform:translate(-30px,20px); opacity:1;}
+  }
+
+  /* ---------- DESIGN SECTION ---------- */
+  .design-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .dcard{aspect-ratio:1; border-radius:14px; border:1px solid var(--border); display:flex; flex-direction:column; justify-content:flex-end; padding:18px; position:relative; overflow:hidden;}
+  .dcard span{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ivory); position:relative; z-index:2;}
+  .dcard.d1{background:linear-gradient(135deg,#1F6F5C,#0A0D0D);}
+  .dcard.d2{background:linear-gradient(135deg,#173B32,#121615);}
+  .dcard.d3{background:linear-gradient(135deg,#0A0D0D,#1F6F5C 180%);}
+  .placeholder-note{grid-column:1/-1; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); border:1px dashed var(--border); border-radius:10px; padding:14px 18px; margin-top:4px;}
+
+  /* ---------- JOURNEY ---------- */
+  .timeline{position:relative; padding-left:32px;}
+  .timeline::before{content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px; background:var(--border);}
+  .tl-item{position:relative; padding-bottom:36px;}
+  .tl-item::before{content:''; position:absolute; left:-32px; top:4px; width:9px; height:9px; border-radius:50%; background:var(--accent); border:2px solid var(--bg);}
+  .tl-item .tl-date{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--accent); margin-bottom:6px; display:block;}
+  .tl-item h4{font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:17px; margin-bottom:6px;}
+  .tl-item p{color:var(--muted); font-size:13.5px; line-height:1.6; max-width:480px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{border:1px solid var(--border); border-radius:16px; padding:56px; text-align:center; background:var(--surface);}
+  .contact-box h2{margin-bottom:14px;}
+  .contact-box p{color:var(--muted); font-size:15px; margin-bottom:32px;}
+  .contact-links{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .contact-links a{font-family:'IBM Plex Mono',monospace; font-size:13px; color:var(--ivory); border:1px solid var(--border); padding:10px 18px; border-radius:100px; text-decoration:none;}
+
+  footer{text-align:center; padding:40px; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--muted); border-top:1px solid var(--border);}
+
+  @media (max-width: 900px){
+    .lanes{grid-template-columns:1fr;}
+    .featured{grid-template-columns:1fr;}
+    .project-grid{grid-template-columns:1fr;}
+    .design-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width: 640px){
+    nav{padding:20px;}
+    .navlinks{display:none;}
+    .search{display:none;}
+    h1{font-size:34px;}
+    section{padding:64px 20px;}
+    .hero{padding:80px 20px 40px;}
+    .sub{font-size:15px;}
+    .ctas{flex-direction:column;}
+    .frame-corner{display:none;}
+    .guide{flex-direction:column;}
+    .guide-tag{border-right:none; border-bottom:1px solid var(--border); width:100%;}
+    .design-grid{grid-template-columns:1fr;}
+    .contact-box{padding:32px 20px;}
+  }
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<div class="glow"></div>
+
+<nav>
+  <div class="logo">FLUTTERGUY</div>
+  <ul class="navlinks">
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="navright">
+    <span class="search">Search /</span>
+    <button class="btn-work">Work with me →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="position:relative;">
+  <div class="frame-corner tl"><svg viewBox="0 0 28 28"><path d="M0 10 V0 H10" stroke="#4FD8AE" stroke-width="1.5" fill="none"/></svg></div>
+  <div class="frame-corner tr"><svg viewBox="0 0 28 28"><path d="M0 10 V0 H10" stroke="#4FD8AE" stroke-width="1.5" fill="none"/></svg></div>
+  <div class="frame-corner bl"><svg viewBox="0 0 28 28"><path d="M0 10 V0 H10" stroke="#4FD8AE" stroke-width="1.5" fill="none"/></svg></div>
+  <div class="frame-corner br"><svg viewBox="0 0 28 28"><path d="M0 10 V0 H10" stroke="#4FD8AE" stroke-width="1.5" fill="none"/></svg></div>
+
+  <div class="eyebrow"><span class="dot"></span>PRODUCT ENGINEER — AVAILABLE FOR WORK</div>
+
+  <h1>I build products<br>people <span class="accent">actually use.</span></h1>
+
+  <p class="sub">I'm a Product Engineer working across <b>Mobile apps, SaaS, and Design</b>. Six shipped projects, one WhatsApp bot automating receipts for real business owners, and a growing shelf of Flutter packages. I take ideas from blank repo to something someone opens every day.</p>
+
+  <div class="ctas">
+    <button class="cta-primary">Work with me →</button>
+    <button class="cta-secondary">View projects</button>
+    <button class="cta-ghost">↓ Resume</button>
+  </div>
+
+  <div class="guide">
+    <div class="guide-tag"><span class="chan">●</span>Shipping: Remi</div>
+    <div class="guide-tag"><span class="chan">01</span>6 projects</div>
+    <div class="guide-tag"><span class="chan">02</span>Mobile</div>
+    <div class="guide-tag"><span class="chan">03</span>SaaS</div>
+    <div class="guide-tag"><span class="chan">04</span>Design</div>
+    <div class="guide-tag"><span class="chan">05</span>1 OSS package</div>
+    <div class="guide-tag"><span class="chan">06</span>Building in public</div>
+  </div>
+
+  <div class="scroll-hint">SCROLL ↓</div>
+</section>
+
+<!-- THREE LANES -->
+<section>
+  <span class="eyebrow-label">What I do</span>
+  <h2>Three lanes, one way of thinking.</h2>
+  <p class="section-sub">Mockup — placeholder copy, refine once positioning is final.</p>
+  <div class="lanes">
+    <div class="lane">
+      <span class="num">01 / Mobile</span>
+      <h3>Cross-platform apps</h3>
+      <p>Flutter apps built end to end — architecture, state, and the unglamorous parts like EPG parsing and header spoofing that make an app actually work in the real world.</p>
+    </div>
+    <div class="lane">
+      <span class="num">02 / SaaS</span>
+      <h3>Full-stack products</h3>
+      <p>Remi automates receipts over WhatsApp for real business owners — the kind of product that has to work correctly the first time, every time.</p>
+    </div>
+    <div class="lane">
+      <span class="num">03 / Design</span>
+      <h3>Graphic design</h3>
+      <p>Brand and visual work alongside the code — the same eye for detail applied before a single widget gets built.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="eyebrow-label">Selected work</span>
+  <h2>Projects</h2>
+  <p class="section-sub">Six shipped projects across mobile, SaaS, and one open-source package. Remi leads because it's live, in real hands, solving a real problem.</p>
+
+  <!-- FEATURED: REMI -->
+  <div class="featured">
+    <div class="featured-visual">
+      <div class="phone-mock">
+        <div class="bubble">Hey, need a receipt for today's sale 🧾</div>
+        <div class="bubble right">Sent! ✅</div>
+        <div class="bubble">Generating...</div>
+        <div class="receipt-card">
+          <div class="rline"></div>
+          <div class="rline short"></div>
+          <div class="rline"></div>
+          <div class="rtotal">TOTAL — ₦24,500</div>
+        </div>
+      </div>
+    </div>
+    <div class="featured-content">
+      <div class="badge-row">
+        <span class="badge">Featured</span>
+        <span class="badge muted">SaaS</span>
+        <span class="badge muted">WhatsApp Bot</span>
+      </div>
+      <h3>Remi</h3>
+      <p>A WhatsApp-automated bot that generates receipts for business owners on the spot — no app to download, no dashboard to learn. Message it, get a receipt.</p>
+      <div class="link-row">
+        <a href="#">Live demo ↗</a>
+        <a href="#">Case study ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID: rest of projects -->
+  <div class="project-grid">
+
+    <div class="pcard">
+      <div class="pcard-visual" style="background:linear-gradient(160deg,#14332B,#0A0D0D);">
+        <div class="mock-chat"><div class="b"></div><div class="b me"></div><div class="b"></div><div class="b me" style="width:30%"></div></div>
+      </div>
+      <div class="pcard-body">
+        <span class="badge muted">Mobile</span>
+        <h4>Social</h4>
+        <p>A chat app — real-time messaging built with the same attention to feel as the apps people already use daily.</p>
+        <div class="tag-row"><span class="mini-tag">Flutter</span><span class="mini-tag">Realtime</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-visual" style="background:linear-gradient(160deg,#173B32,#121615);">
+        <div class="mock-tasks">
+          <div class="row"><div class="check done"></div><div class="line"></div></div>
+          <div class="row"><div class="check"></div><div class="line"></div></div>
+          <div class="row"><div class="check done"></div><div class="line" style="width:60%"></div></div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <span class="badge muted">Mobile</span>
+        <h4>Buddy</h4>
+        <p>A three-in-one productivity app — tasks, notes, and events/reminders in one place instead of three separate apps.</p>
+        <div class="tag-row"><span class="mini-tag">Flutter</span><span class="mini-tag">Local storage</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-visual" style="background:linear-gradient(160deg,#0A0D0D,#173B32);">
+        <div class="mock-stream">
+          <div class="tile live"></div><div class="tile"></div>
+          <div class="tile"></div><div class="tile live"></div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <span class="badge muted">Mobile</span>
+        <h4>StreamVault</h4>
+        <p>A streaming IPTV app for Sports and Movies, pulling from the iptv-org public catalogue with live EPG guide data.</p>
+        <div class="tag-row"><span class="mini-tag">Flutter</span><span class="mini-tag">media_kit</span><span class="mini-tag">Riverpod</span></div>
+      </div>
+    </div>
+
+    <div class="pcard">
+      <div class="pcard-visual" style="background:linear-gradient(160deg,#121615,#1F6F5C);">
+        <div class="mock-quote">
+          <div class="qmark">"</div>
+          <div class="qline w1"></div><div class="qline w2"></div><div class="qline w3"></div>
+        </div>
+      </div>
+      <div class="pcard-body">
+        <span class="badge muted">Mobile</span>
+        <h4>Quotesy</h4>
+        <p>A quotes app — daily inspiration, save and share your favorites, clean and distraction-free.</p>
+        <div class="tag-row"><span class="mini-tag">Flutter</span></div>
+      </div>
+    </div>
+
+    <div class="pcard" style="grid-column:1/-1;">
+      <div style="display:grid; grid-template-columns:280px 1fr;">
+        <div class="pcard-visual" style="background:linear-gradient(160deg,#14332B,#0A0D0D); height:auto;">
+          <div class="mock-property">
+            <div class="top"><span class="status">● Rent paid</span></div>
+            <div class="bldg"></div>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <span class="badge muted">Mobile + Web</span>
+          <h4>Property management app</h4>
+          <p>Landlords list houses, assign tasks to staff, and track rent status. Tenants get a dashboard for their rent status and can file maintenance complaints directly. A marketplace layer lets house finders discover listings — plus a separate web admin panel.</p>
+          <div class="tag-row"><span class="mini-tag">Flutter</span><span class="mini-tag">Flutter Web (admin)</span><span class="mini-tag">Marketplace</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PACKAGE -->
+  <div style="margin-top:20px;">
+    <span class="eyebrow-label" style="margin-top:40px; display:block;">Open source</span>
+    <div class="pcard">
+      <div style="display:grid; grid-template-columns:220px 1fr;">
+        <div class="pcard-visual" style="background:linear-gradient(160deg,#0A0D0D,#14332B); height:auto; position:relative;">
+          <div class="gooey-wrap">
+            <div class="gooey-dot" style="animation-delay:0s;"></div>
+            <div class="gooey-dot" style="animation-delay:0.4s;"></div>
+            <div class="gooey-fab"></div>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <span class="badge muted">Flutter package</span>
+          <h4>Gooey FAB</h4>
+          <p>A floating action button with a meatball-shader-style gooey blob effect — the little detail that makes an app feel considered instead of default Material.</p>
+          <div class="tag-row"><span class="mini-tag">pub.dev</span><span class="mini-tag">CustomPainter</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN -->
+<section id="design">
+  <span class="eyebrow-label">Design work</span>
+  <h2>Design</h2>
+  <p class="section-sub">Placeholder mockup — swap these three tiles for real design work (brand identity, posters, UI explorations, whatever the strongest pieces are).</p>
+  <div class="design-grid">
+    <div class="dcard d1"><span>Brand identity — [project]</span></div>
+    <div class="dcard d2"><span>Poster series — [project]</span></div>
+    <div class="dcard d3"><span>UI exploration — [project]</span></div>
+    <div class="placeholder-note">⚠ Placeholder tiles. Real content needed: 3–6 strongest design pieces, image-first with minimal caption text — this section should read faster and more visual than the code projects above.</div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <span class="eyebrow-label">Journey</span>
+  <h2>How I got here</h2>
+  <p class="section-sub">Placeholder timeline — replace dates/milestones with your real path.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-date">[YEAR]</span>
+      <h4>Started learning Flutter</h4>
+      <p>Placeholder — replace with how the journey actually started.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">[YEAR]</span>
+      <h4>Shipped first APK</h4>
+      <p>Placeholder — first real app in someone else's hands, even informally.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">[YEAR]</span>
+      <h4>Built Remi</h4>
+      <p>Placeholder — the SaaS/WhatsApp bot milestone, real business owners using it.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">NOW</span>
+      <h4>Building StreamVault, Property Management, and this portfolio</h4>
+      <p>Placeholder — current focus, in public.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <span class="eyebrow-label">Get in touch</span>
+    <h2>Let's build something.</h2>
+    <p>Open to freelance, contract, or full-time mobile/SaaS work.</p>
+    <div class="contact-links">
+      <a href="#">Email</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© FLUTTERGUY — BUILT WITH FLUTTER (SOON™)</footer>
+
+</body>
+</html>
