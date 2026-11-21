@@ -1,0 +1,92 @@
+import 'external_link.dart';
+import 'media.dart';
+import 'project_note.dart';
+
+enum ProjectCategory {
+  game('Games'),
+  saas('Products'),
+  app('Apps'),
+  package('Open source'),
+  tool('Tools');
+
+  const ProjectCategory(this.label);
+
+  /// Name shown on filters and tags.
+  final String label;
+}
+
+enum ProjectStatus {
+  live('Live'),
+  inProgress('In progress'),
+  sourceOnly('Code on GitHub');
+
+  const ProjectStatus(this.label);
+  final String label;
+}
+
+/// How prominently a project appears on the home page.
+enum ProjectTier {
+  /// The big section with its own page (GameVerse, Remi).
+  featured,
+
+  /// A row with an image under "More work".
+  more,
+
+  /// A short entry under "Also built".
+  also,
+}
+
+class Project {
+  const Project({
+    required this.slug,
+    required this.name,
+    required this.tagline,
+    required this.summary,
+    required this.category,
+    required this.status,
+    required this.tier,
+    required this.stack,
+    this.role,
+    this.highlights = const [],
+    this.challenges = const [],
+    this.cover,
+    this.gallery = const [],
+    this.links = const [],
+  });
+
+  /// URL-safe id, used for the project page: `/work/<slug>`.
+  final String slug;
+  final String name;
+
+  /// One line for cards and lists.
+  final String tagline;
+
+  /// A short paragraph for the top of the project page.
+  final String summary;
+  final ProjectCategory category;
+  final ProjectStatus status;
+  final ProjectTier tier;
+  final List<String> stack;
+
+  /// What Jeremiah did on it, when that's worth saying.
+  final String? role;
+
+  /// What it does well, shown next to the cover.
+  final List<ProjectNote> highlights;
+
+  /// What was hard and how it was solved, shown on the project page.
+  final List<ProjectNote> challenges;
+  final Media? cover;
+  final List<Media> gallery;
+  final List<ExternalLink> links;
+
+  /// Only projects with something to say get their own page.
+  bool get hasPage => tier == ProjectTier.featured || challenges.isNotEmpty;
+
+  ExternalLink? linkOf(LinkKind kind) {
+    for (final link in links) {
+      if (link.kind == kind) return link;
+    }
+    return null;
+  }
+}
