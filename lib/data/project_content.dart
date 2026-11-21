@@ -21,7 +21,7 @@ const projectContent = <Project>[
     role: 'Everything: design, game code and backend',
     stack: ['Flutter web', 'Flame', 'Forge2D', 'Firebase', 'SoLoud (WebAssembly)'],
     highlights: [
-      ProjectNote('Five games, one codebase', 'Hoops, Archery, Darts, Paintball and Four in a Row, all in Flutter Web.'),
+      ProjectNote('Five games, one codebase', 'Hoops, Darts, Archery, Paintball and Tiki Counter, all in Flutter Web.'),
       ProjectNote('Live multiplayer', 'Your opponent sees every shot as it happens, synced through Firebase.'),
       ProjectNote('Smooth on mid-range phones', 'Custom 3D ball physics held at 60 frames a second in mobile browsers.'),
     ],
@@ -43,11 +43,13 @@ const projectContent = <Project>[
             'through a C++ mixer compiled to WebAssembly.',
       ),
     ],
-    cover: Media.image('images/gameverse/court.webp', alt: 'A GameVerse basketball match in progress', width: 1920, height: 1080),
+    cover: Media.image('images/gameverse/hoops.webp', alt: 'Hoops: a shot on fire, seven in a row', width: 1213, height: 758),
     gallery: [
-      Media.image('images/gameverse/lobby.webp', alt: 'The GameVerse lobby: Hoops, Darts and Archery', width: 1700, height: 940),
-      Media.image('images/gameverse/darts.webp', alt: 'A darts match with a challenge from a friend', width: 751, height: 901),
-      Media.image('images/gameverse/archery.webp', alt: 'Aiming in Archery, with the wind shown', width: 752, height: 1080),
+      Media.image('images/gameverse/hoops-poster.webp', alt: 'Hoops on a phone screen', width: 834, height: 958),
+      Media.image('images/gameverse/darts.webp', alt: 'The Darts board on a walnut wall', width: 1000, height: 750),
+      Media.image('images/gameverse/archery.webp', alt: 'Archery in a park, with the wind shown', width: 1100, height: 631),
+      Media.image('images/gameverse/paintball.webp', alt: 'Paintball: a player behind tyre cover', width: 1000, height: 750),
+      Media.image('images/gameverse/tiki-counter.webp', alt: 'Tiki Counter: passing moves drawn on a pitch', width: 1280, height: 800),
     ],
     links: [
       ExternalLink(label: 'Play GameVerse', url: 'https://dunkverse.web.app', kind: LinkKind.live),
