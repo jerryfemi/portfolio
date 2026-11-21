@@ -81,6 +81,7 @@ Locked from the approved hero mockup. This is the source of truth for `theme.dar
 |---|---|
 | `google_fonts` | Space Grotesk / Inter / IBM Plex Mono without manual asset setup |
 | `flutter_animate` | Fade-ins, staggered reveals, hover states with minimal boilerplate |
+| `motor` | Unified physics-based spring animations for interactive elements (hover states, bouncy entrances) |
 | `go_router` | Real URLs per project (`/projects/remi`) — matters for sharing links and SEO |
 | `visibility_detector` | Scroll-triggered reveals; reuse pattern from StreamVault's lazy stream validation |
 
