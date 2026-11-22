@@ -1,21 +1,32 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../components/about_section.dart';
+import '../components/also_built.dart';
+import '../components/contact_section.dart';
+import '../components/featured_project.dart';
+import '../components/hero_section.dart';
+import '../components/more_work.dart';
+import '../components/site_header.dart';
+import '../models/project.dart';
 import '../state/portfolio_scope.dart';
 
-/// Placeholder until the UI is built: proves the content is wired up.
 class HomePage extends StatelessComponent {
   const HomePage({super.key});
 
   @override
   Component build(BuildContext context) {
     final repo = PortfolioScope.of(context);
-    return main_([
-      h1([.text(repo.profile.name)]),
-      p([.text(repo.profile.intro)]),
-      ul([
-        for (final project in repo.projects) li([.text('${project.name}: ${project.tagline}')]),
+    return div(classes: 'page', [
+      const SiteHeader(),
+      main_([
+        const HeroSection(),
+        for (final project in repo.byTier(ProjectTier.featured)) FeaturedProject(project),
+        MoreWork(repo.byTier(ProjectTier.more)),
+        AlsoBuilt(repo.byTier(ProjectTier.also)),
+        const AboutSection(),
       ]),
+      const ContactSection(),
     ]);
   }
 }
