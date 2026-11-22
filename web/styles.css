@@ -87,6 +87,14 @@ p, h1, h2, h3, dl, dd { margin: 0; }
 .note-title { font-size: 26px; font-weight: 600; }
 .note-body { margin-top: 6px; color: var(--dark-muted); }
 .band-dark .text-link { color: var(--dark-text); }
+.featured-links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 8px; }
+
+/* Remi's section: its paper and blue instead of the obsidian. */
+.band-paper { background: #F2F2EE; color: var(--ink); }
+.band-paper .featured-summary, .band-paper .note-body { color: #4A4A55; }
+.band-paper .featured-media { background: #E9E9E3; }
+.band-paper .featured-media img { object-fit: contain; }
+.band-paper .text-link { color: #2B37E0; }
 
 /* ---------- More work ---------- */
 
