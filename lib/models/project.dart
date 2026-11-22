@@ -34,6 +34,19 @@ enum ProjectTier {
 
   /// A short entry under "Also built".
   also,
+
+  /// Not shown anywhere yet, e.g. a project that isn't finished.
+  hidden,
+}
+
+/// The colours of a featured project's section, taken from the project's own
+/// look rather than the site's.
+enum ProjectPalette {
+  /// GameVerse's obsidian.
+  dark,
+
+  /// Remi's paper and blue.
+  paper,
 }
 
 class Project {
@@ -46,6 +59,7 @@ class Project {
     required this.status,
     required this.tier,
     required this.stack,
+    this.palette = ProjectPalette.dark,
     this.role,
     this.highlights = const [],
     this.challenges = const [],
@@ -68,6 +82,9 @@ class Project {
   final ProjectTier tier;
   final List<String> stack;
 
+  /// Only used when [tier] is [ProjectTier.featured].
+  final ProjectPalette palette;
+
   /// What Jeremiah did on it, when that's worth saying.
   final String? role;
 
@@ -81,7 +98,7 @@ class Project {
   final List<ExternalLink> links;
 
   /// Only projects with something to say get their own page.
-  bool get hasPage => tier == ProjectTier.featured || challenges.isNotEmpty;
+  bool get hasPage => tier != ProjectTier.hidden && (tier == ProjectTier.featured || challenges.isNotEmpty);
 
   ExternalLink? linkOf(LinkKind kind) {
     for (final link in links) {
