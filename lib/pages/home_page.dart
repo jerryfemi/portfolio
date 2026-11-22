@@ -21,7 +21,8 @@ class HomePage extends StatelessComponent {
       const SiteHeader(),
       main_([
         const HeroSection(),
-        for (final project in repo.byTier(ProjectTier.featured)) FeaturedProject(project),
+        for (final (i, project) in repo.byTier(ProjectTier.featured).indexed)
+          FeaturedProject(project, anchor: i == 0 ? 'work' : null),
         MoreWork(repo.byTier(ProjectTier.more)),
         AlsoBuilt(repo.byTier(ProjectTier.also)),
         const AboutSection(),
