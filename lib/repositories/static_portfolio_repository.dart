@@ -8,15 +8,18 @@ import 'portfolio_repository.dart';
 class StaticPortfolioRepository implements PortfolioRepository {
   StaticPortfolioRepository({Profile? profile, List<Project>? projects})
       : profile = profile ?? profileContent,
-        projects = List.unmodifiable(projects ?? projectContent) {
+        _all = List.unmodifiable(projects ?? projectContent) {
     _checkSlugs();
   }
 
   @override
   final Profile profile;
 
+  /// Everything, hidden projects included. The pages only see [projects].
+  final List<Project> _all;
+
   @override
-  final List<Project> projects;
+  late final List<Project> projects = List.unmodifiable(_all.where((p) => p.tier != ProjectTier.hidden));
 
   late final Map<String, Project> _bySlug = {for (final p in projects) p.slug: p};
 
@@ -39,7 +42,7 @@ class StaticPortfolioRepository implements PortfolioRepository {
   /// Two projects with one slug would share a URL; fail early instead.
   void _checkSlugs() {
     final seen = <String>{};
-    for (final p in projects) {
+    for (final p in _all) {
       if (!seen.add(p.slug)) throw StateError('Two projects use the slug "${p.slug}".');
       if (!RegExp(r'^[a-z0-9]+(-[a-z0-9]+)*$').hasMatch(p.slug)) {
         throw StateError('"${p.slug}" is not a valid slug: use lowercase letters, numbers and dashes.');

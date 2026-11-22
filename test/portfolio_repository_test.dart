@@ -11,8 +11,13 @@ void main() {
     expect(repo.find('gameverse')?.hasPage, isTrue);
   });
 
-  test('GameVerse is the only featured project', () {
-    expect(repo.byTier(ProjectTier.featured).map((p) => p.slug), ['gameverse']);
+  test('GameVerse and Remi are featured, in that order', () {
+    expect(repo.byTier(ProjectTier.featured).map((p) => p.slug), ['gameverse', 'remi']);
+  });
+
+  test('hidden projects are left out everywhere', () {
+    expect(repo.find('bezel'), isNull);
+    expect(repo.projects.any((p) => p.tier == ProjectTier.hidden), isFalse);
   });
 
   test('the filter narrows by category and toggles back to all', () {
