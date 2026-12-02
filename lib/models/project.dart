@@ -47,6 +47,9 @@ enum ProjectPalette {
 
   /// Remi's paper and blue.
   paper,
+
+  /// Bezel's electric blue and lime.
+  blue,
 }
 
 class Project {
@@ -64,6 +67,7 @@ class Project {
     this.highlights = const [],
     this.challenges = const [],
     this.cover,
+    this.heroMedia,
     this.gallery = const [],
     this.links = const [],
   });
@@ -94,6 +98,10 @@ class Project {
   /// What was hard and how it was solved, shown on the project page.
   final List<ProjectNote> challenges;
   final Media? cover;
+
+  /// A tall clip for the home page hero when this project leads. It already
+  /// shows a device, so it isn't put in a phone frame.
+  final Media? heroMedia;
   final List<Media> gallery;
   final List<ExternalLink> links;
 
