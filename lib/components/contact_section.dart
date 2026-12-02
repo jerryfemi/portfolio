@@ -13,7 +13,7 @@ class ContactSection extends StatelessComponent {
     final profile = PortfolioScope.of(context).profile;
     return footer(id: 'contact', classes: 'band-dark', [
       div(classes: 'wrap contact', [
-        h2(classes: 'display contact-title', [.text('Hiring a Flutter developer?')]),
+        h2(classes: 'display contact-title', [.text('Let\'s build something.')]),
         div(classes: 'actions', [
           LinkOut(profile.email, classes: 'pill pill-solid pill-large', label: 'Email me'),
           span(classes: 'contact-address', [.text(profile.email.label)]),

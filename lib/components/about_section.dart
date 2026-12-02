@@ -11,7 +11,7 @@ class AboutSection extends StatelessComponent {
   Component build(BuildContext context) {
     final profile = PortfolioScope.of(context).profile;
     return section(id: 'about', classes: 'wrap section-pad about', [
-      h2(classes: 'display section-title', [.text('How I work')]),
+      h2(classes: 'display section-title', [.text('About')]),
       div(classes: 'about-body', [
         for (final paragraph in profile.about) p([.text(paragraph)]),
         ul(classes: 'skills', [for (final skill in profile.skills) li([.text(skill)])]),

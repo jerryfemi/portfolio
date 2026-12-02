@@ -36,6 +36,8 @@ class MediaView extends StatelessComponent {
             'loop': '',
             'playsinline': '',
             'preload': eager ? 'auto' : 'metadata',
+            // Browsers only autoplay muted video; set the property too, not just the attribute.
+            'oncanplay': 'this.muted=true;this.play().catch(function(){})',
           },
         ),
     };

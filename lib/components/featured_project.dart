@@ -27,6 +27,7 @@ class FeaturedProject extends StatelessComponent {
     return section(id: anchor, classes: 'featured $band', [
       div(classes: 'wrap section-pad', [
         h2(classes: 'display featured-title', [.text(project.name)]),
+        p(classes: 'featured-tagline', [.text(project.tagline)]),
         p(classes: 'featured-summary', [.text(project.summary)]),
         div(classes: 'featured-grid', [
           if (project.cover case final cover?) div(classes: 'featured-media', [MediaView(cover, classes: 'fill')]),
