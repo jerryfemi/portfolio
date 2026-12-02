@@ -22,6 +22,7 @@ class FeaturedProject extends StatelessComponent {
     final band = switch (project.palette) {
       ProjectPalette.dark => 'band-dark',
       ProjectPalette.paper => 'band-paper',
+      ProjectPalette.blue => 'band-blue',
     };
     return section(id: anchor, classes: 'featured $band', [
       div(classes: 'wrap section-pad', [

@@ -38,7 +38,10 @@ class HeroSection extends StatelessComponent {
           LinkOut(profile.email, classes: 'pill pill-outline', label: 'Email me'),
         ]),
       ]),
-      if (screen != null) div(classes: 'hero-phone', [PhoneFrame(screen)]),
+      if (lead?.heroMedia case final clip?)
+        div(classes: 'hero-clip', [MediaView(clip, classes: 'fill', eager: true)])
+      else if (screen != null)
+        div(classes: 'hero-phone', [PhoneFrame(screen)]),
     ]);
   }
 }
