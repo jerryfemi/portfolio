@@ -11,10 +11,9 @@ const projectContent = <Project>[
   Project(
     slug: 'bezel',
     name: 'Bezel',
-    tagline: 'Turns screenshots and screen recordings into 3D device mockups, still or moving.',
-    summary: 'Drop in a screenshot or a recording and get it back on a real iPhone, iPad or MacBook. Turn, tilt '
-        'and zoom it on a timeline, add captions and music, and export video or App Store screenshot sets, all '
-        'in the browser.',
+    tagline: 'A 3D mockup studio in the browser.',
+    summary: 'Drop in a screenshot or a screen recording and get it back on a real iPhone, iPad or MacBook. Turn, tilt '
+        'and zoom it on a timeline, then export a video or a full App Store screenshot set.',
     category: ProjectCategory.tool,
     status: ProjectStatus.live,
     tier: ProjectTier.featured,
@@ -22,9 +21,9 @@ const projectContent = <Project>[
     role: 'Everything: design, the editor, the 3D scene and the landing page',
     stack: ['Flutter web', 'Three.js (JS interop)', 'Riverpod', 'Hive', 'FFmpeg', 'Jaspr'],
     highlights: [
-      ProjectNote('Real 3D devices', 'Your screen sits on a lit 3D phone, tablet or laptop that you can turn, tilt and zoom.'),
-      ProjectNote('A timeline editor', 'Keyframes with easing, captions in four typefaces, music and sound, exported as MP4, WebM or GIF up to 4K.'),
-      ProjectNote('Store screenshot sets', 'Lay out a whole App Store page on one canvas and export every size the stores ask for.'),
+      ProjectNote('Real 3D devices', 'A Three.js scene inside a Flutter editor, lit and turned in real time.'),
+      ProjectNote('A timeline editor', 'Keyframes, captions and music, exported as MP4, WebM or GIF up to 4K.'),
+      ProjectNote('No server', 'Every export is made on your own computer.'),
     ],
     challenges: [
       ProjectNote(
@@ -72,9 +71,9 @@ const projectContent = <Project>[
   Project(
     slug: 'remi',
     name: 'Remi',
-    tagline: 'A WhatsApp bot that writes receipts for small businesses.',
-    summary: 'Type a sale, send a voice note or snap a handwritten list, and get a PDF receipt back in seconds. '
-        'Live, with real payments.',
+    tagline: 'Receipts from a WhatsApp message.',
+    summary: 'Small businesses type a sale, send a voice note or snap a handwritten list, and get a PDF receipt back in '
+        'seconds. Live, with real payments.',
     category: ProjectCategory.saas,
     status: ProjectStatus.live,
     tier: ProjectTier.featured,
@@ -82,9 +81,9 @@ const projectContent = <Project>[
     role: 'Built and run it: bot, receipt layouts, payments, landing page',
     stack: ['Dart Frog', 'Gemini', 'WhatsApp Cloud API', 'Firestore', 'Jaspr'],
     highlights: [
-      ProjectNote('Three ways in', 'Text, voice notes and photos of handwritten lists all become the same receipt.'),
-      ProjectNote('Four layouts', 'Each drawn in code with the pdf package, as a receipt and an invoice.'),
-      ProjectNote('Teams and payments', 'Staff share one ledger, the owner sees who sold what, and Premium is paid in naira or dollars.'),
+      ProjectNote('Three ways in', 'Text, voice and photos all become the same receipt.'),
+      ProjectNote('Teams', 'Staff share one ledger, and the owner sees who sold what.'),
+      ProjectNote('Real payments', 'Premium in naira or dollars, applied exactly once.'),
     ],
     challenges: [
       ProjectNote(
@@ -108,18 +107,18 @@ const projectContent = <Project>[
   Project(
     slug: 'gameverse',
     name: 'GameVerse',
-    tagline: 'Quick 1v1 games you play with friends in the browser.',
-    summary: 'iMessage games only work on iPhones. I built a version everyone can play, with live 1v1 '
-        'matches, chat, and match history.',
+    tagline: 'Quick 1v1 games for every phone.',
+    summary: 'iMessage games only work on iPhones, so I built a version anyone can play in the browser: live 1v1 '
+        'matches, chat and match history.',
     category: ProjectCategory.game,
     status: ProjectStatus.live,
     tier: ProjectTier.featured,
     role: 'Everything: design, game code and backend',
     stack: ['Flutter web', 'Flame', 'Forge2D', 'Firebase', 'SoLoud (WebAssembly)'],
     highlights: [
-      ProjectNote('Five games, one codebase', 'Hoops, Darts, Archery, Paintball and Tiki Counter, all in Flutter Web.'),
-      ProjectNote('Live multiplayer', 'Your opponent sees every shot as it happens, synced through Firebase.'),
-      ProjectNote('Smooth on mid-range phones', 'Custom 3D ball physics held at 60 frames a second in mobile browsers.'),
+      ProjectNote('Five games, one codebase', 'Hoops, Darts, Archery, Paintball and Tiki Counter.'),
+      ProjectNote('Live multiplayer', 'Your opponent sees every shot as it happens.'),
+      ProjectNote('60 frames a second', 'On mid-range phones, with custom 3D ball physics.'),
     ],
     challenges: [
       ProjectNote(
