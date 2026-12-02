@@ -1,6 +1,7 @@
 import 'credential.dart';
 import 'external_link.dart';
 import 'media.dart';
+import 'project_note.dart';
 
 /// Who the portfolio is about, and how to reach him.
 class Profile {
@@ -14,6 +15,8 @@ class Profile {
     required this.skills,
     required this.about,
     required this.credentials,
+    this.services = const [],
+    this.servicesNote = '',
     this.cv,
     this.photo,
   });
@@ -33,6 +36,12 @@ class Profile {
   /// Paragraphs for "How I work".
   final List<String> about;
   final List<Credential> credentials;
+
+  /// What a client can hire him to build, for "What I can build for you".
+  final List<ProjectNote> services;
+
+  /// The line under the services, inviting a client to get in touch.
+  final String servicesNote;
   final ExternalLink? cv;
   final Media? photo;
 }
