@@ -201,3 +201,13 @@ p, h1, h2, h3, dl, dd { margin: 0; }
 .hero-clip { width: 320px; aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #1C4FD8; flex-shrink: 0; }
 .hero-clip video { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 720px) { .hero-clip { width: min(78vw, 320px); } }
+
+.featured-tagline { font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: -0.015em; margin-top: 12px; }
+
+/* ---------- Services ---------- */
+
+.note-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.row-title { font-size: 26px; font-weight: 600; }
+.row-body { margin-top: 6px; color: var(--body); }
+.services-note { margin-top: 40px; font-size: 20px; color: var(--text); }
+@media (max-width: 760px) { .note-row { grid-template-columns: 1fr; gap: 28px; } }
