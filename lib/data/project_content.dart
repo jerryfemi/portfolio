@@ -168,12 +168,13 @@ const projectContent = <Project>[
   Project(
     slug: 'crypto-wallet',
     name: 'Crypto Wallet',
-    tagline: 'Live prices over WebSockets, charts, and QR send and receive.',
+    tagline: 'Live crypto prices, a portfolio breakdown, and buy, sell and send with practice funds.',
     summary: 'A wallet with simulated funds, real-time prices from Coinbase and charts from CoinGecko.',
     category: ProjectCategory.app,
     status: ProjectStatus.sourceOnly,
     tier: ProjectTier.more,
     stack: ['Flutter', 'Riverpod', 'Firestore', 'WebSockets'],
+    cover: Media.image('images/crypto-wallet.webp', alt: 'Crypto Wallet: the markets, wallet and portfolio screens', width: 1600, height: 1200),
     links: [ExternalLink(label: 'GitHub', url: '$_github/wallet', kind: LinkKind.github)],
   ),
   Project(

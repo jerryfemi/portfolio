@@ -1,13 +1,12 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
-import '../models/project.dart';
 import '../state/portfolio_scope.dart';
 import 'shared/link_out.dart';
 import 'shared/media_view.dart';
-import 'shared/phone_frame.dart';
+import 'stack_orbit.dart';
 
-/// Name, intro, the two main actions, and the lead project on a phone.
+/// Name, intro, the two main actions, and the stack orbiting a globe.
 class HeroSection extends StatelessComponent {
   const HeroSection({super.key});
 
@@ -15,16 +14,12 @@ class HeroSection extends StatelessComponent {
   Component build(BuildContext context) {
     final repo = PortfolioScope.of(context);
     final profile = repo.profile;
-    final lead = repo.byTier(ProjectTier.featured).firstOrNull;
-    final screen = lead == null || lead.gallery.isEmpty ? null : lead.gallery.first;
 
     return section(classes: 'wrap hero', [
       div(classes: 'hero-copy', [
         div(classes: 'hero-tag', [
-          if (profile.photo case final photo?)
-            MediaView(photo, classes: 'avatar', eager: true)
-          else
-            span(classes: 'avatar avatar-empty', attributes: const {'aria-hidden': 'true'}, []),
+          // No photo yet, so no empty circle either.
+          if (profile.photo case final photo?) MediaView(photo, classes: 'avatar', eager: true),
           span([.text('${profile.role}${profile.availability.isEmpty ? '' : ' · ${profile.availability}'}')]),
         ]),
         h1(classes: 'display hero-name', [
@@ -36,10 +31,7 @@ class HeroSection extends StatelessComponent {
           if (profile.cv case final cv?) LinkOut(cv, classes: 'pill pill-outline', label: 'Download CV'),
         ]),
       ]),
-      if (lead?.heroMedia case final clip?)
-        div(classes: 'hero-clip', [MediaView(clip, classes: 'fill', eager: true)])
-      else if (screen != null)
-        div(classes: 'hero-phone', [PhoneFrame(screen)]),
+      StackOrbit(profile.skills),
     ]);
   }
 }

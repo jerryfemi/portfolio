@@ -33,6 +33,6 @@ const profileContent = Profile(
   ],
   servicesNote: 'Have an app in mind? Email me what you need and when you need it, and I\'ll reply within a day.',
   cv: ExternalLink(label: 'CV (PDF)', url: 'files/jeremiah-kehinde-cv.pdf', kind: LinkKind.download),
-  // TODO(jeremiah): add a photo at web/images/me.webp and set it here.
+  // A photo goes here later: photo: Media.image('images/me.webp', ...).
   photo: null,
 );
