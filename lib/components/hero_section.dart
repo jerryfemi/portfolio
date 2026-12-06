@@ -4,9 +4,8 @@ import 'package:jaspr/jaspr.dart';
 import '../state/portfolio_scope.dart';
 import 'shared/link_out.dart';
 import 'shared/media_view.dart';
-import 'stack_orbit.dart';
 
-/// Name, intro, the two main actions, and the stack orbiting a globe.
+/// Name, intro and the two main actions. The projects that follow are the proof.
 class HeroSection extends StatelessComponent {
   const HeroSection({super.key});
 
@@ -31,7 +30,6 @@ class HeroSection extends StatelessComponent {
           if (profile.cv case final cv?) LinkOut(cv, classes: 'pill pill-outline', label: 'Download CV'),
         ]),
       ]),
-      StackOrbit(profile.skills),
     ]);
   }
 }
