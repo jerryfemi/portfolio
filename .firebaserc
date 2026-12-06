@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "social-960eb"
+  },
+  "targets": {
+    "social-960eb": {
+      "hosting": {
+        "portfolio": [
+          "jeremiahkehinde"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
