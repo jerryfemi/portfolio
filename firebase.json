@@ -1,7 +1,8 @@
 {
   "hosting": {
+    "site": "jeremiah-kehinde",
     "public": "build/jaspr",
-    "target": "portfolio",
+    "cleanUrls": true,
     "ignore": [
       "firebase.json",
       "**/.*",

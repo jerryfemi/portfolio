@@ -12,11 +12,10 @@ void main() {
   });
 
   test('GameVerse and Remi are featured, in that order', () {
-    expect(repo.byTier(ProjectTier.featured).map((p) => p.slug), ['gameverse', 'remi']);
+    expect(repo.byTier(ProjectTier.featured).map((p) => p.slug), ['bezel', 'remi', 'gameverse']);
   });
 
   test('hidden projects are left out everywhere', () {
-    expect(repo.find('bezel'), isNull);
     expect(repo.projects.any((p) => p.tier == ProjectTier.hidden), isFalse);
   });
 

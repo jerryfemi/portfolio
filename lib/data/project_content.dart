@@ -155,17 +155,6 @@ const projectContent = <Project>[
     ],
   ),
   Project(
-    slug: 'glidemenu',
-    name: 'GlideMenu',
-    tagline: 'An open-source drag-to-select menu for Flutter, like iOS and Telegram.',
-    summary: 'Spring physics and haptics, so you pick an action without lifting your finger.',
-    category: ProjectCategory.package,
-    status: ProjectStatus.sourceOnly,
-    tier: ProjectTier.more,
-    stack: ['Flutter package', 'motor (spring physics)'],
-    links: [ExternalLink(label: 'GitHub', url: '$_github/glide_menu', kind: LinkKind.github)],
-  ),
-  Project(
     slug: 'crypto-wallet',
     name: 'Crypto Wallet',
     tagline: 'Live crypto prices, a portfolio breakdown, and buy, sell and send with practice funds.',
