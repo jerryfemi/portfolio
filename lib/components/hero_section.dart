@@ -17,8 +17,6 @@ class HeroSection extends StatelessComponent {
     return section(classes: 'wrap hero', [
       div(classes: 'hero-copy', [
         div(classes: 'hero-tag', [
-          // No photo yet, so no empty circle either.
-          if (profile.photo case final photo?) MediaView(photo, classes: 'avatar', eager: true),
           span([.text('${profile.role}${profile.availability.isEmpty ? '' : ' · ${profile.availability}'}')]),
         ]),
         h1(classes: 'display hero-name', [
@@ -30,6 +28,8 @@ class HeroSection extends StatelessComponent {
           if (profile.cv case final cv?) LinkOut(cv, classes: 'pill pill-outline', label: 'Download CV'),
         ]),
       ]),
+      if (profile.photo case final photo?)
+        div(classes: 'hero-portrait', [MediaView(photo, classes: 'fill', eager: true)]),
     ]);
   }
 }

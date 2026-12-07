@@ -1,4 +1,5 @@
 import '../models/external_link.dart';
+import '../models/media.dart';
 import '../models/profile.dart';
 import '../models/project_note.dart';
 
@@ -33,6 +34,5 @@ const profileContent = Profile(
   ],
   servicesNote: 'Have an app in mind? Email me what you need and when you need it, and I\'ll reply within a day.',
   cv: ExternalLink(label: 'CV (PDF)', url: 'files/jeremiah-kehinde-cv.pdf', kind: LinkKind.download),
-  // A photo goes here later: photo: Media.image('images/me.webp', ...).
-  photo: null,
+  photo: Media.image('images/me.jpg', alt: 'Jeremiah Kehinde', width: 900, height: 1200),
 );
