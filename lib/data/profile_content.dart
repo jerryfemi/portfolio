@@ -8,8 +8,9 @@ import '../models/project_note.dart';
 const profileContent = Profile(
   name: 'Jeremiah Kehinde',
   role: 'Flutter developer',
-  intro: 'I build Flutter apps and web tools that feel good to use, and I ship them. A 3D mockup studio, '
-      'a WhatsApp bot businesses pay for, and multiplayer games that run in any browser.',
+  intro: 'Flutter developer with 3 years of experience shipping live products end to end, from design and UI '
+      'to backend, payments and deployment. I\'ve built a WhatsApp product with payments, a 3D mockup studio, '
+      'and multiplayer games that hold 60 fps on mid-range phones.',
   availability: 'Open to full-time roles and freelance projects',
   email: ExternalLink.email('jeremiaholuwafemi16@gmail.com'),
   socials: [
@@ -19,11 +20,13 @@ const profileContent = Profile(
   ],
   skills: ['Flutter', 'Dart', 'Riverpod', 'Firebase', 'Flame', 'Three.js', 'Dart Frog', 'Jaspr', 'Git'],
   about: [
-    'I\'m a Flutter developer who cares about how an app feels: a fast first load, a steady frame rate, and '
-        'a response the moment you tap.',
-    'I\'ve spent the last three years building and shipping my own products end to end, from design to backend '
-        'to payments. That means I\'m comfortable owning a feature from the first sketch to production, whether '
-        'I\'m on a team or working with a client.',
+    'I\'ve spent three years building and shipping my own products, so I\'ve done every part of the job myself: '
+        'the UI, state management, the backend, payments and deployment.',
+    'The problems I like most are the ones users never see. Keeping a game at 60 fps on a cheap phone. Making '
+        'sure a payment webhook and a user\'s tap can\'t charge someone twice. Getting a Flutter editor and a '
+        'Three.js scene to behave like one app.',
+    'Whether I\'m on a team or working with a client, I ship in small pieces, explain my decisions in plain '
+        'language, and flag problems early instead of late.',
   ],
   // The Udemy course is left off: three shipped products say more. Add it back here if wanted.
   credentials: [],
