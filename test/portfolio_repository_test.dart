@@ -1,3 +1,4 @@
+import 'package:portfolio/models/external_link.dart';
 import 'package:portfolio/models/project.dart';
 import 'package:portfolio/repositories/static_portfolio_repository.dart';
 import 'package:portfolio/state/project_filter.dart';
@@ -11,8 +12,14 @@ void main() {
     expect(repo.find('gameverse')?.hasPage, isTrue);
   });
 
-  test('GameVerse and Remi are featured, in that order', () {
-    expect(repo.byTier(ProjectTier.featured).map((p) => p.slug), ['bezel', 'remi', 'gameverse']);
+  test('the featured projects are in the right order', () {
+    expect(repo.byTier(ProjectTier.featured).map((p) => p.slug), ['bezel', 'remi', 'gameverse', 'tutee']);
+  });
+
+  test('Tutee says it is coming soon and has no live link', () {
+    final tutee = repo.find('tutee');
+    expect(tutee?.comingSoon, isNotNull);
+    expect(tutee?.linkOf(LinkKind.live), isNull);
   });
 
   test('hidden projects are left out everywhere', () {
