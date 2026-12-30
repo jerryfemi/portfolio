@@ -105,6 +105,18 @@ p, h1, h2, h3, dl, dd { margin: 0; }
 .band-blue .featured-media { background: #1540B8; }
 .band-blue .text-link { color: #C8FF3D; }
 
+/* Tutee's section: its pale sky and cobalt. */
+.band-sky { background: #F1F4FF; color: var(--ink); }
+.band-sky .featured-summary, .band-sky .note-body { color: #454B63; }
+.band-sky .featured-media { background: #DDE5FF; }
+.band-sky .text-link { color: #2447E6; }
+
+/* A note on a project that isn't released yet. */
+.coming-soon {
+  display: inline-block; margin-top: 20px; padding: 8px 16px; border-radius: 20px;
+  background: #2447E6; color: #fff; font-size: 16px; font-weight: 600; line-height: 1.4;
+}
+
 /* ---------- More work ---------- */
 
 .section-title { font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.03em; margin-bottom: 48px; }
