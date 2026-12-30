@@ -155,6 +155,61 @@ const projectContent = <Project>[
     ],
   ),
   Project(
+    slug: 'tutee',
+    name: 'Tutee',
+    tagline: 'Learn French by talking to Pompon.',
+    summary: 'A French learning app for complete beginners. Pompon, an animated tutor, teaches in short lessons where '
+        'you listen, answer and speak out loud from the very first one, then brings words back before you forget them.',
+    category: ProjectCategory.app,
+    status: ProjectStatus.inProgress,
+    comingSoon: 'In progress. Coming soon to the App Store and Google Play.',
+    tier: ProjectTier.featured,
+    palette: ProjectPalette.sky,
+    stack: ['Flutter', 'Riverpod', 'Freezed', 'Rive', 'go_router'],
+    highlights: [
+      ProjectNote(
+        'You speak in every lesson',
+        'Hear a phrase, say it back and compare your voice with Pompon\'s. There are listening, matching, '
+            'sentence-building and writing drills too.',
+      ),
+      ProjectNote(
+        'Words come back in time',
+        'Every new word becomes a review card. Easy words wait longer, and hard ones return sooner.',
+      ),
+      ProjectNote(
+        'A clear road',
+        'A path from A1 towards C2, a small plan for each day, and practice by verbs, listening, speaking or topic.',
+      ),
+      ProjectNote('Coming next', 'Live voice conversations with Pompon.'),
+    ],
+    challenges: [
+      ProjectNote(
+        'Making Pompon speak French',
+        'His mouth shapes were drawn for English letters. The app works out the French sounds from the spelling, picks '
+            'the closest shape for each, and takes the timing from the recording itself. His mouth follows the audio '
+            'player, so it still matches when a phrase is slowed down.',
+      ),
+      ProjectNote(
+        'Marking answers kindly',
+        'A missing accent shouldn\'t fail a beginner. Typed answers without one count as right, with a small nudge. '
+            'When you tap an answer, accents still matter, because "ou" and "où" are different words. A missed '
+            'question comes back later in the lesson until it is right.',
+      ),
+      ProjectNote(
+        'One app, three sizes',
+        'Phone, tablet and desktop share one codebase. Lessons split into two halves on a wide screen, and the tab '
+            'bar becomes a sidebar.',
+      ),
+    ],
+    cover: Media.image('images/tutee/cover.webp', alt: 'Three Tutee screens: saying "Bonjour, madame" out loud, Home with today\'s plan, and a finished lesson', width: 1600, height: 1000),
+    gallery: [
+      Media.image('images/tutee/road-and-practice.webp', alt: 'Meeting Pompon, the road from A1 to C2, and the Practice tab', width: 1600, height: 1200),
+      Media.image('images/tutee/drills.webp', alt: 'A listening drill, a correct written answer, and a review card for "Bonjour"', width: 1600, height: 1200),
+      Media.image('images/tutee/laptop.webp', alt: 'Tutee\'s Home on a laptop, with a sidebar and this week\'s streak', width: 1600, height: 1200),
+    ],
+    links: [ExternalLink(label: 'Read how I built it', url: '/work/tutee', kind: LinkKind.caseStudy)],
+  ),
+  Project(
     slug: 'crypto-wallet',
     name: 'Crypto Wallet',
     tagline: 'Live crypto prices, a portfolio breakdown, and buy, sell and send with practice funds.',
