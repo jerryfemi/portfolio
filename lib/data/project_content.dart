@@ -165,6 +165,7 @@ const projectContent = <Project>[
     comingSoon: 'In progress. Coming soon to the App Store and Google Play.',
     tier: ProjectTier.featured,
     palette: ProjectPalette.sky,
+    role: 'Everything: design and development, as a solo project',
     stack: ['Flutter', 'Riverpod', 'Freezed', 'Rive', 'go_router'],
     highlights: [
       ProjectNote(
