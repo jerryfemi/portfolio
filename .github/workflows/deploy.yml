@@ -1,0 +1,46 @@
+# Builds the site and puts it live on every push to main.
+# Needs one repository secret, FIREBASE_SERVICE_ACCOUNT: the JSON key of a
+# service account that may deploy to Firebase Hosting. The key also says which
+# Firebase project to deploy to.
+name: Deploy to Firebase Hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the Firebase project from the key
+        id: key
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Add the FIREBASE_SERVICE_ACCOUNT secret in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "project_id=$(jq -er .project_id <<< "$KEY")" >> "$GITHUB_OUTPUT"
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.13.2
+      - run: dart pub get
+      - run: dart analyze
+      - run: dart test
+      - run: dart pub global activate jaspr_cli 0.23.0
+      - run: dart pub global run jaspr_cli:jaspr build
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ steps.key.outputs.project_id }}
+          channelId: live
