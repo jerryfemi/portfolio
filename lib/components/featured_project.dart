@@ -23,11 +23,13 @@ class FeaturedProject extends StatelessComponent {
       ProjectPalette.dark => 'band-dark',
       ProjectPalette.paper => 'band-paper',
       ProjectPalette.blue => 'band-blue',
+      ProjectPalette.sky => 'band-sky',
     };
     return section(id: anchor, classes: 'featured $band', [
       div(classes: 'wrap section-pad', [
         h2(classes: 'display featured-title', [.text(project.name)]),
         p(classes: 'featured-tagline', [.text(project.tagline)]),
+        if (project.comingSoon case final note?) p(classes: 'coming-soon', [.text(note)]),
         p(classes: 'featured-summary', [.text(project.summary)]),
         div(classes: 'featured-grid', [
           if (project.cover case final cover?) div(classes: 'featured-media', [MediaView(cover, classes: 'fill')]),
