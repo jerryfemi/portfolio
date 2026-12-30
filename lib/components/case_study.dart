@@ -20,12 +20,13 @@ class CaseStudy extends StatelessComponent {
     return article(classes: 'wrap case', [
       p(classes: 'crumb', [a(href: AppRoutes.work, [.text('Work')]), .text(' / ${project.name}')]),
       h1(classes: 'display case-title', [.text(project.name)]),
+      if (project.comingSoon case final note?) p(classes: 'coming-soon', [.text(note)]),
       p(classes: 'case-summary', [.text(project.summary)]),
       dl(classes: 'facts', [
         if (project.role case final role?) _fact('Role', [.text(role)]),
         _fact('Built with', [.text(project.stack.join(', '))]),
         _fact('Status', [.text(project.status.label)]),
-        if (project.links.isNotEmpty)
+        if (project.links.any((l) => l.isExternal))
           _fact('Links', [
             for (final link in project.links.where((l) => l.isExternal)) LinkOut(link, classes: 'text-link'),
           ]),
