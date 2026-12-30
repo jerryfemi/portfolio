@@ -50,6 +50,9 @@ enum ProjectPalette {
 
   /// Bezel's electric blue and lime.
   blue,
+
+  /// Tutee's pale sky and cobalt.
+  sky,
 }
 
 class Project {
@@ -63,6 +66,7 @@ class Project {
     required this.tier,
     required this.stack,
     this.palette = ProjectPalette.dark,
+    this.comingSoon,
     this.role,
     this.highlights = const [],
     this.challenges = const [],
@@ -88,6 +92,10 @@ class Project {
 
   /// Only used when [tier] is [ProjectTier.featured].
   final ProjectPalette palette;
+
+  /// Where an unfinished project will be released, e.g. "Coming soon to the
+  /// App Store and Google Play". Shown on the home page and the project page.
+  final String? comingSoon;
 
   /// What Jeremiah did on it, when that's worth saying.
   final String? role;
