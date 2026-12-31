@@ -1,5 +1,6 @@
 import 'external_link.dart';
 import 'media.dart';
+import 'project_credit.dart';
 import 'project_note.dart';
 
 enum ProjectCategory {
@@ -74,6 +75,7 @@ class Project {
     this.heroMedia,
     this.gallery = const [],
     this.links = const [],
+    this.credit,
   });
 
   /// URL-safe id, used for the project page: `/work/<slug>`.
@@ -112,6 +114,9 @@ class Project {
   final Media? heroMedia;
   final List<Media> gallery;
   final List<ExternalLink> links;
+
+  /// A small line at the bottom of the project page.
+  final ProjectCredit? credit;
 
   /// Only projects with something to say get their own page.
   bool get hasPage => tier != ProjectTier.hidden && (tier == ProjectTier.featured || challenges.isNotEmpty);
