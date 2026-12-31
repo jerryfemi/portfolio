@@ -22,6 +22,12 @@ void main() {
     expect(tutee?.linkOf(LinkKind.live), isNull);
   });
 
+  test('Tutee credits the artist of its character, as the licence asks', () {
+    final credit = repo.find('tutee')?.credit;
+    expect(credit?.text, contains('ElmerVergara'));
+    expect(credit?.links, hasLength(2));
+  });
+
   test('hidden projects are left out everywhere', () {
     expect(repo.projects.any((p) => p.tier == ProjectTier.hidden), isFalse);
   });
