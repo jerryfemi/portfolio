@@ -1,6 +1,7 @@
 import '../models/external_link.dart';
 import '../models/media.dart';
 import '../models/project.dart';
+import '../models/project_credit.dart';
 import '../models/project_note.dart';
 
 const _github = 'https://github.com/jerryfemi';
@@ -209,6 +210,13 @@ const projectContent = <Project>[
       Media.image('images/tutee/laptop.webp', alt: 'Tutee\'s Home on a laptop, with a sidebar and this week\'s streak', width: 1600, height: 1200),
     ],
     links: [ExternalLink(label: 'Read how I built it', url: '/work/tutee', kind: LinkKind.caseStudy)],
+    credit: ProjectCredit(
+      'Pompon is adapted from a character by ElmerVergara.',
+      links: [
+        ExternalLink(label: 'Original', url: 'https://rive.app/marketplace/28687-54254-lip-syncvisemes/', kind: LinkKind.social),
+        ExternalLink(label: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/', kind: LinkKind.social),
+      ],
+    ),
   ),
   Project(
     slug: 'crypto-wallet',
