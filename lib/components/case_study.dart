@@ -36,6 +36,11 @@ class CaseStudy extends StatelessComponent {
         div(classes: 'case-gallery', [for (final shot in project.gallery) div(classes: 'shot', [MediaView(shot, classes: 'fill')])]),
       if (project.highlights.isNotEmpty) _notes('What it does', project),
       if (project.challenges.isNotEmpty) _notes('What was hard', project, challenges: true),
+      if (project.credit case final credit?)
+        p(classes: 'credit', [
+          .text(credit.text),
+          for (final (i, link) in credit.links.indexed) ...[.text(i == 0 ? ' ' : ' · '), LinkOut(link)],
+        ]),
       if (next case final next?)
         a(href: AppRoutes.projectOf(next), classes: 'next', [
           span(classes: 'muted', [.text('Next project')]),
